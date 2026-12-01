@@ -1,66 +1,61 @@
+
 package business;
 
-	import java.io.BufferedWriter;
-	import java.io.FileWriter;
-	import java.io.IOException;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 
 import fileCreatorsNaser.ReaderProductNaser;
-import fileCreatorsNaser.ConcreateCreatorCsvTxt; 
-import fileCreatorsNaser.ReaderCreatorNaser; 
+import fileCreatorsNaser.ConcreateCreatorCsvTxt;
+import fileCreatorsNaser.ReaderCreatorNaser;
 
-	
+public class AutoModel {
 
+    private Auto auto;
 
-	public class AutoModel {
+    public AutoModel() {
+    }
 
-	    private Auto auto;
-	    
-	    
+    public Auto getAuto() {
+        return auto;
+    }
 
-	    public AutoModel() {
-	    }
+    public void setAuto(Auto auto) {
+        this.auto = auto;
+    }
 
-	    public Auto getAuto() {
-	        return auto;
-	    }
+    public void leseAusDatei(String typ) throws IOException {
 
-	    public void setAuto(Auto auto) {
-	        this.auto = auto;
-	    }
+        ReaderCreatorNaser creator;
+        ReaderProductNaser product;
 
-	    public void leseAusDatei(String typ) throws IOException {
-	    	ReaderCreatorNaser creator;
-	    	ReaderProductNaser product;
+        creator = new ConcreateCreatorCsvTxt();
 
-	        creator = new ConcreateCreatorCsvTxt();
-	        
-	        product = creator.factoryMethod(typ);
-	        try {
-	            String[] zeile = product.leseAusDatei();
+        product = creator.factoryMethod(typ);
 
-	            this.auto = new Auto(
-	                    zeile[0],
-	                    zeile[1],
-	                    zeile[2],
-	                    Float.parseFloat(zeile[3]),
-	                    zeile[4].split("_")
-	            );
+        try {
+            String[] zeile = product.leseAusDatei();
 
-	        } finally {
-	            product.schliesseDatei();
-	        }
-	    }
+            this.auto = new Auto(
+                zeile[0],
+                zeile[1],
+                zeile[2],
+                Float.parseFloat(zeile[3]),
+                zeile[4].split("_")
+            );
 
-	    public void schreibeAutosInCsvDatei() throws IOException {
+        } finally {
+            product.schliesseDatei();
+        }
+    }
 
-	        BufferedWriter aus = new BufferedWriter(
-	                new FileWriter("AutosAusgabe.csv", true));
+    public void schreibeAutosInCsvDatei() throws IOException {
 
-	        aus.write(this.auto.gibAutoZurueck(';'));
+        BufferedWriter aus = new BufferedWriter(
+            new FileWriter("AutosAusgabe.csv", true));
 
-	        aus.close();
-	    }
-	}
+        aus.write(this.auto.gibAutoZurueck(';'));
 
-
-
+        aus.close();
+    }
+}
