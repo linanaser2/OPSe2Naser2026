@@ -34,9 +34,7 @@ package gui.Auto;
 	                Float.parseFloat(tagespreis),
 	                vermietetVonBis.split(";")));
 
-	            //autoView.zeigeInformationsfensterAn(
-	            //    "Das Auto wurde aufgenommen!");
-
+	            
 	        } catch (Exception exc) {
 
 	            autoView.zeigeFehlermeldungsfensterAn(
@@ -49,9 +47,7 @@ package gui.Auto;
 	        try {
 	            autoModel.leseAusDatei(typ);
 
-	            //autoView.zeigeInformationsfensterAn(
-	            //    "Das Auto wurde gelesen!");
-
+	           
 	        } catch (IOException exc) {
 
 	            autoView.zeigeFehlermeldungsfensterAn(

@@ -22,7 +22,6 @@
 
 	public class AutoView implements ObserverVonNaser {
 
-	    //---Anfang Attribute der grafischen Oberflaeche---
 
 	    private Pane pane = new Pane();
 
