@@ -1,61 +1,92 @@
-
 package business;
 
-import java.io.BufferedWriter;
-import java.io.FileWriter;
-import java.io.IOException;
+	import java.io.BufferedWriter;
+	import java.io.FileWriter;
+	import java.io.IOException;
+	import java.util.HashSet;
+	import java.util.Set;
 
-import fileCreatorsNaser.ReaderProductNaser;
-import fileCreatorsNaser.ConcreateCreatorCsvTxt;
-import fileCreatorsNaser.ReaderCreatorNaser;
+	import fileCreatorsNaser.ConcreateCreatorCsvTxt;
+	import fileCreatorsNaser.ReaderCreatorNaser;
+	import fileCreatorsNaser.ReaderProductNaser;
+	import ownUtil.ObserverableVonNaser;
+	import ownUtil.ObserverVonNaser;
 
-public class AutoModel {
+	public class AutoModel implements ObserverableVonNaser {
 
-    private Auto auto;
+	    private Auto auto;
+	    private Set<ObserverVonNaser> observers;
+	    private static AutoModel theInstance;
 
-    public AutoModel() {
-    }
+	    public Auto getAuto() {
+	        return auto;
+	    }
 
-    public Auto getAuto() {
-        return auto;
-    }
+	    private AutoModel() {
+	        observers = new HashSet<>();
+	    }
 
-    public void setAuto(Auto auto) {
-        this.auto = auto;
-    }
+	    public static AutoModel getInstance() {
+	        if (theInstance == null) {
+	            theInstance = new AutoModel();
+	        }
+	        return theInstance;
+	    }
 
-    public void leseAusDatei(String typ) throws IOException {
+	    public void setAuto(Auto auto) {
+	        this.auto = auto;
+	        notifyObservers();
+	    }
 
-        ReaderCreatorNaser creator;
-        ReaderProductNaser product;
+	    public void leseAusDatei(String typ) throws IOException {
 
-        creator = new ConcreateCreatorCsvTxt();
+	        ReaderCreatorNaser creator;
+	        ReaderProductNaser product;
 
-        product = creator.factoryMethod(typ);
+	        creator = new ConcreateCreatorCsvTxt();
 
-        try {
-            String[] zeile = product.leseAusDatei();
+	        product = creator.factoryMethod(typ);
 
-            this.auto = new Auto(
-                zeile[0],
-                zeile[1],
-                zeile[2],
-                Float.parseFloat(zeile[3]),
-                zeile[4].split("_")
-            );
+	        try {
+	            String[] zeile = product.leseAusDatei();
 
-        } finally {
-            product.schliesseDatei();
-        }
-    }
+	            this.auto = new Auto(
+	                zeile[0],
+	                zeile[1],
+	                zeile[2],
+	                Float.parseFloat(zeile[3]),
+	                zeile[4].split("_"));
+	        } finally {
+	            product.schliesseDatei();
+	        }
 
-    public void schreibeAutosInCsvDatei() throws IOException {
+	        notifyObservers();
+	    }
 
-        BufferedWriter aus = new BufferedWriter(
-            new FileWriter("AutosAusgabe.csv", true));
+	    public void schreibeAutosInCsvDatei() throws IOException {
 
-        aus.write(this.auto.gibAutoZurueck(';'));
+	        BufferedWriter aus =
+	            new BufferedWriter(
+	                new FileWriter("AutosAusgabe.csv", true));
 
-        aus.close();
-    }
-}
+	        aus.write(auto.gibAutoZurueck(';'));
+	        aus.close();
+	    }
+
+	    @Override
+	    public void addObserver(ObserverVonNaser obs) {
+	        observers.add(obs);
+	    }
+
+	    @Override
+	    public void removeObserver(ObserverVonNaser obs) {
+	        observers.remove(obs);
+	    }
+
+	    @Override
+	    public void notifyObservers() {
+	        for (ObserverVonNaser obs : observers) {
+	            obs.update();
+	        }
+	    }
+	}

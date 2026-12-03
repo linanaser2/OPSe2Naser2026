@@ -1,18 +1,26 @@
 
 package main;
 
-import gui.AutoControl;
-import javafx.application.Application;
-import javafx.stage.Stage;
+	import gui.Auto.AutoControl;
+import gui.guiFahrzeuguebersicht.FahrzeuguebersichtControl;
 
-public class Main extends Application {
+	import javafx.application.Application;
+	import javafx.stage.Stage;
 
-    @Override
-    public void start(Stage primaryStage) {
-        new AutoControl(primaryStage);
-    }
+	public class Main extends Application {
+	                      
+	    @Override
+	    public void start(Stage primaryStage) {
 
-    public static void main(String[] args) {
-        launch(args);
-    }
-}
+	        new AutoControl(primaryStage);
+	        Stage fensterFahrzeuguebersicht = new Stage();
+
+	        new FahrzeuguebersichtControl(
+	                fensterFahrzeuguebersicht);
+	    }
+
+	    public static void main(String[] args) {
+
+	        launch(args);
+	    }
+	}
