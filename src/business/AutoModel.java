@@ -3,7 +3,8 @@ package business;
 	import java.io.BufferedWriter;
 	import java.io.FileWriter;
 	import java.io.IOException;
-	import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.HashSet;
 	import java.util.Set;
 
 	import fileCreatorsNaser.ConcreateCreatorCsvTxt;
@@ -14,12 +15,21 @@ package business;
 
 	public class AutoModel implements ObserverableVonNaser {
 
-	    private Auto auto;
+	 //   private Auto auto;
+		
+		private ArrayList<Auto>autos=new ArrayList<>(); 
+		
+		
 	    private Set<ObserverVonNaser> observers;
 	    private static AutoModel theInstance;
 
-	    public Auto getAuto() {
+	  /*  public Auto getAuto() {
 	        return auto;
+	    }*/
+	    
+	    
+	    public ArrayList<Auto>getAutos(){
+	    	return autos;
 	    }
 
 	    private AutoModel() {
@@ -33,9 +43,14 @@ package business;
 	        return theInstance;
 	    }
 
-	    public void setAuto(Auto auto) {
+	 /*   public void setAuto(Auto auto) {
 	        this.auto = auto;
 	        notifyObservers();
+	    }*/
+	    
+	    public void addAuto(Auto auto) {
+	    	this.autos.add(auto); 
+	    	notifyObservers(); 
 	    }
 
 	    public void leseAusDatei(String typ) throws IOException {
@@ -50,12 +65,13 @@ package business;
 	        try {
 	            String[] zeile = product.leseAusDatei();
 
-	            this.auto = new Auto(
+	         //   this.auto = new Auto(
+	            this.autos.add(new Auto (
 	                zeile[0],
 	                zeile[1],
 	                zeile[2],
 	                Float.parseFloat(zeile[3]),
-	                zeile[4].split("_"));
+	                zeile[4].split("_")));
 	        } finally {
 	            product.schliesseDatei();
 	        }
@@ -68,8 +84,11 @@ package business;
 	        BufferedWriter aus =
 	            new BufferedWriter(
 	                new FileWriter("AutosAusgabe.csv", true));
-
-	        aus.write(auto.gibAutoZurueck(';'));
+	        
+	        for (Auto auto: this.autos) {
+	        	aus.write(auto.gibAutoZurueck(';'));
+	        }
+	        
 	        aus.close();
 	    }
 

@@ -11,8 +11,14 @@ public class Auto {
 
     public Auto(String kennzeichen, String typ, String modell,
             float tagespreis, String[] vermietetVonBis) {
-
-        this.kennzeichen = kennzeichen;
+    	
+    	   if (vermietetVonBis == null) {
+               throw new IllegalArgumentException(
+                       "Vermietungszeitraeume fehlen!");
+           } 
+    else{
+    	this.kennzeichen = kennzeichen;
+    }
         this.typ = typ;
         this.modell = modell;
         this.tagespreis = tagespreis;

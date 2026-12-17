@@ -24,3 +24,16 @@ import gui.guiFahrzeuguebersicht.FahrzeuguebersichtControl;
 	        launch(args);
 	    }
 	}
+
+	
+	
+	/*
+	 * TeestFall: 
+	 * E-AS-123
+	 *  Opel
+	 *   Mokka
+	 *   64
+	 * 13.12.2026-16.12.2026 
+	 * 18.12.2026-23.12.2026
+	 */
+	

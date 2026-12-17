@@ -1,7 +1,8 @@
 	 
 	package gui.guiFahrzeuguebersicht;
 
-	import business.AutoModel;
+	import business.Auto;
+import business.AutoModel;
 	import javafx.event.ActionEvent;
 	import javafx.event.EventHandler;
 	import javafx.scene.Scene;
@@ -103,8 +104,27 @@
 	                }
 	            });
 	    }
-
+	    
 	    private void zeigeAutosAn() {
+
+	        if (autosModel.getAutos().size() > 0) {
+
+	            StringBuffer text = new StringBuffer();
+
+	            for (Auto auto : autosModel.getAutos()) {
+	                text.append(auto.gibAutoZurueck(' '));
+	                text.append("\n");
+	            }
+
+	            this.txtAnzeigeAutos.setText(text.toString());
+
+	        } else {
+
+	            zeigeInformationsfensterAn(
+	                "Bisher wurde kein Auto aufgenommen!");
+	        }
+	    }
+	/*    private void zeigeAutosAn() {
 
 	        if (autosModel.getAuto() != null) {
 
@@ -117,7 +137,7 @@
 	            zeigeInformationsfensterAn(
 	                "Bisher wurde kein Auto aufgenommen!");
 	        }
-	    }
+	    }*/
 
 	    private void zeigeInformationsfensterAn(
 	            String meldung) {

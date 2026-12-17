@@ -27,7 +27,7 @@ package gui.Auto;
 	            String vermietetVonBis) {
 
 	        try {
-	            autoModel.setAuto(new Auto(
+	            autoModel.addAuto(new Auto(
 	                kennzeichen,
 	                typ,
 	                modell,

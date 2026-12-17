@@ -1,7 +1,8 @@
 
 	package gui.Auto;
 
-	import business.AutoModel;
+	import business.Auto;
+import business.AutoModel;
 	import javafx.event.ActionEvent;
 	import javafx.event.EventHandler;
 	import javafx.scene.Scene;
@@ -211,7 +212,7 @@
 
 	                @Override
 	                public void handle(ActionEvent e) {
-	                    zeigeAutoAn();
+	                    zeigeAutosAn();
 	                }
 	            });
 
@@ -223,17 +224,22 @@
 	                    autoControl.leseAusDatei("csv");
 	                }
 	            });
-
 	        mnItmTxtImport.setOnAction(
-	            new EventHandler<ActionEvent>() {
+	                new EventHandler<ActionEvent>() {
 
-	                @Override
-	                public void handle(ActionEvent e) {
-	                    autoControl.leseAusDatei("txt");
-	                }
-	            });
+	                    @Override
+	                    public void handle(ActionEvent e) {
+	                        autoControl.leseAusDatei("txt");
+	                    }
+	                });
 
-	        mnItmCsvExport.setOnAction(
+	            
+	            mnItmCsvExport.setOnAction(
+	                e -> autoControl.schreibeAutosInCsvDatei());
+	        }
+	       
+	        
+	     /*   mnItmCsvExport.setOnAction(
 	            new EventHandler<ActionEvent>() {
 
 	                @Override
@@ -241,9 +247,11 @@
 	                    autoControl.schreibeAutosInCsvDatei();
 	                }
 	            });
-	    }
+	    }*/
+	        
+	        
 
-	    private void zeigeAutoAn() {
+	  /*  private void zeigeAutoAn() {
 
 	        if (autoModel.getAuto() != null) {
 
@@ -256,7 +264,29 @@
 	            zeigeInformationsfensterAn(
 	                "Bisher wurde kein Auto aufgenommen!");
 	        }
+	    }*/
+	    
+	    
+	    private void zeigeAutosAn() {
+
+	        if (autoModel.getAutos().size() > 0) {
+
+	            StringBuffer text = new StringBuffer();
+
+	            for (Auto auto : autoModel.getAutos()) {
+	                text.append(auto.gibAutoZurueck(' '));
+	                text.append("\n");
+	            }
+
+	            this.txtAnzeige.setText(text.toString());
+
+	        } else {
+
+	            zeigeInformationsfensterAn(
+	                "Bisher wurde kein Auto aufgenommen!");
+	        }
 	    }
+	    
 
 	    public void zeigeInformationsfensterAn(
 	            String meldung) {
@@ -278,7 +308,7 @@
 
 	    @Override
 	    public void update() {
-	        this.zeigeAutoAn();
+	        this.zeigeAutosAn();
 	    }
 	}
 
